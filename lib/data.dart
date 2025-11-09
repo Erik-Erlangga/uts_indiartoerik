@@ -60,11 +60,11 @@ class _DataPageState extends State<DataPage> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 1,
-        title: const Text('Data Saya', style: TextStyle(color: Colors.black87)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text('Data Saya', style: TextStyle(color: AppColors.text)),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back, color: AppColors.accent),
           onPressed: () => Navigator.pushReplacementNamed(context, '/home'),
         ),
       ),
@@ -73,7 +73,7 @@ class _DataPageState extends State<DataPage> {
           // Search bar dengan filter chips
           Container(
             padding: const EdgeInsets.all(16),
-            color: Colors.white,
+            color: AppColors.panel,
             child: Column(
               children: [
                 // Search bar
@@ -81,14 +81,16 @@ class _DataPageState extends State<DataPage> {
                   controller: _searchController,
                   decoration: InputDecoration(
                     hintText: 'Cari data...',
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: const Icon(Icons.search, color: AppColors.textMuted),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.grey[100],
+                    fillColor: AppColors.panel,
+                    hintStyle: const TextStyle(color: AppColors.textMuted),
                   ),
+                  style: const TextStyle(color: AppColors.text),
                 ),
                 const SizedBox(height: 16),
                 // Filter chips
@@ -98,7 +100,9 @@ class _DataPageState extends State<DataPage> {
                     children: [
                       FilterChip(
                         selected: _selectedFilter == 'Semua',
-                        label: const Text('Semua'),
+                        label: const Text('Semua', style: TextStyle(color: AppColors.text)),
+                        selectedColor: AppColors.primary.withAlpha((0.14 * 255).round()),
+                        backgroundColor: AppColors.panel,
                         onSelected: (selected) {
                           setState(() => _selectedFilter = 'Semua');
                         },
@@ -106,7 +110,9 @@ class _DataPageState extends State<DataPage> {
                       const SizedBox(width: 8),
                       FilterChip(
                         selected: _selectedFilter == 'Akademik',
-                        label: const Text('Akademik'),
+                        label: const Text('Akademik', style: TextStyle(color: AppColors.text)),
+                        selectedColor: AppColors.primary.withAlpha((0.14 * 255).round()),
+                        backgroundColor: AppColors.panel,
                         onSelected: (selected) {
                           setState(() => _selectedFilter = 'Akademik');
                         },
@@ -114,7 +120,9 @@ class _DataPageState extends State<DataPage> {
                       const SizedBox(width: 8),
                       FilterChip(
                         selected: _selectedFilter == 'Proyek',
-                        label: const Text('Proyek'),
+                        label: const Text('Proyek', style: TextStyle(color: AppColors.text)),
+                        selectedColor: AppColors.primary.withAlpha((0.14 * 255).round()),
+                        backgroundColor: AppColors.panel,
                         onSelected: (selected) {
                           setState(() => _selectedFilter = 'Proyek');
                         },
@@ -122,7 +130,9 @@ class _DataPageState extends State<DataPage> {
                       const SizedBox(width: 8),
                       FilterChip(
                         selected: _selectedFilter == 'Praktikum',
-                        label: const Text('Praktikum'),
+                        label: const Text('Praktikum', style: TextStyle(color: AppColors.text)),
+                        selectedColor: AppColors.primary.withAlpha((0.14 * 255).round()),
+                        backgroundColor: AppColors.panel,
                         onSelected: (selected) {
                           setState(() => _selectedFilter = 'Praktikum');
                         },
@@ -130,7 +140,9 @@ class _DataPageState extends State<DataPage> {
                       const SizedBox(width: 8),
                       FilterChip(
                         selected: _selectedFilter == 'Kegiatan',
-                        label: const Text('Kegiatan'),
+                        label: const Text('Kegiatan', style: TextStyle(color: AppColors.text)),
+                        selectedColor: AppColors.primary.withAlpha((0.14 * 255).round()),
+                        backgroundColor: AppColors.panel,
                         onSelected: (selected) {
                           setState(() => _selectedFilter = 'Kegiatan');
                         },
@@ -149,6 +161,7 @@ class _DataPageState extends State<DataPage> {
               itemBuilder: (context, index) {
                 final item = filteredItems[index];
                 return Card(
+                  color: AppColors.panel,
                   margin: const EdgeInsets.only(bottom: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -156,23 +169,24 @@ class _DataPageState extends State<DataPage> {
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(16),
                     leading: CircleAvatar(
-                      backgroundColor: AppColors.primary.withOpacity(0.1),
-                      child: Icon(item['icon'], color: AppColors.primary),
+                      backgroundColor: AppColors.accent.withAlpha((0.12 * 255).round()),
+                      child: Icon(item['icon'], color: AppColors.accent),
                     ),
                     title: Text(
                       item['title'],
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
+                        color: AppColors.text,
                       ),
                     ),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: 8),
-                        Text('Tipe: ${item['type']}'),
+                        Text('Tipe: ${item['type']}', style: const TextStyle(color: AppColors.textMuted)),
                         const SizedBox(height: 4),
-                        Text('Tanggal: ${item['date']}'),
+                        Text('Tanggal: ${item['date']}', style: const TextStyle(color: AppColors.textMuted)),
                         const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -180,7 +194,7 @@ class _DataPageState extends State<DataPage> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: _getStatusColor(item['status']).withOpacity(0.1),
+                            color: _getStatusColor(item['status']).withAlpha((0.12 * 255).round()),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -194,7 +208,7 @@ class _DataPageState extends State<DataPage> {
                       ],
                     ),
                     trailing: IconButton(
-                      icon: const Icon(Icons.more_vert),
+                      icon: const Icon(Icons.more_vert, color: AppColors.text),
                       onPressed: () {
                         // Show bottom sheet with actions
                         showModalBottomSheet(

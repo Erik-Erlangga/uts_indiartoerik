@@ -18,13 +18,22 @@ class AppBackground extends StatelessWidget {
       height: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
           colors: [
-            AppColors.primary.withOpacity(0.08),
-            AppColors.white,
+            AppColors.background,
+            AppColors.panel,
           ],
         ),
+        // subtle neon radial glow at top-left
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withAlpha((0.08 * 255).round()),
+            blurRadius: 80,
+            spreadRadius: 8,
+            offset: const Offset(-40, -40),
+          ),
+        ],
       ),
       child: Padding(
         padding: padding ?? EdgeInsets.zero,
